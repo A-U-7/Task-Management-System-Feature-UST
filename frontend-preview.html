@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System - Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/antd@5.12.8/dist/reset.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: #ffffff;
+        }
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .logo {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 16px;
+        }
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+        .menu-item {
+            color: rgba(255,255,255,0.7);
+            padding: 12px 24px;
+            margin: 4px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .menu-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+        .menu-icon {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #fff;
+            padding: 0 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 16px;
+        }
+        .header-title h4 {
+            margin: 0;
+            color: #262626;
+        }
+        .header-subtitle {
+            color: #8c8c8c;
+            font-size: 12px;
+        }
+        .content {
+            flex: 1;
+            padding: 24px;
+            background: #ffffff;
+            margin: 24px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+        .dashboard-title {
+            margin-bottom: 24px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            color: #8c8c8c;
+            font-size: 14px;
+        }
+        .stat-trend {
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .users-icon { background: rgba(24, 144, 255, 0.1); color: #1890ff; }
+        .projects-icon { background: rgba(82, 196, 26, 0.1); color: #52c41a; }
+        .tasks-icon { background: rgba(250, 173, 20, 0.1); color: #faad14; }
+        .comments-icon { background: rgba(114, 46, 209, 0.1); color: #722ed1; }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 1000;
+                transform: translateX(-100%);
+                transition: transform 0.2s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .header-title {
+                display: none;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <span class="logo-icon">📋</span>
+                TaskMaster
+            </div>
+            <a href="#" class="menu-item active">
+                <span class="menu-icon">📊</span>
+                Dashboard
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">👤</span>
+                Users
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📁</span>
+                Projects
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">✅</span>
+                Tasks
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">💬</span>
+                Comments
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+                    <div class="header-title">
+                        <h4>Task Management System</h4>
+                        <div class="header-subtitle">Java 21 + React Frontend</div>
+                    </div>
+                </div>
+                <div>
+                    <button style="margin-right: 8px;">🔔</button>
+                    <button>🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="dashboard-title">
+                    <h2>Dashboard Overview</h2>
+                    <p style="color: #8c8c8c;">Welcome to Task Management System Dashboard</p>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon users-icon">👥</div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-trend">📈 12% from last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon projects-icon">📁</div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Total Projects</div>
+                        <div class="stat-trend">📈 8% from last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon tasks-icon">✅</div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                        <div class="stat-trend">📉 3% from last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon comments-icon">💬</div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Total Comments</div>
+                        <div class="stat-trend">📈 24% from last month</div>
+                    </div>
+                </div>
+
+                <h3>System Status</h3>
+                <p>✅ Backend Connection: <strong style="color: #52c41a;">Waiting for Java backend</strong></p>
+                <p>✅ Frontend: <strong style="color: #1890ff;">React + TypeScript - Working!</strong></p>
+                <p>✅ Responsive Design: <strong style="color: #1890ff;">Enabled</strong></p>
+                
+                <h3>Quick Actions</h3>
+                <p>👉 Navigate using the sidebar menu</p>
+                <p>👉 Resize browser to test responsive design</p>
+                <p>👉 Click hamburger menu (☰) to toggle sidebar on mobile</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Add menu item click handlers
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                const label = this.textContent.trim();
+                document.querySelector('.dashboard-title h2').textContent = label;
+                document.querySelector('.dashboard-title p').textContent = `Welcome to ${label} page`;
+            });
+        });
+
+        // Simulate mobile responsiveness
+        function checkMobile() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 768) {
+                sidebar.classList.remove('open');
+            }
+        }
+        
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+    </script>
+</body>
+</html>

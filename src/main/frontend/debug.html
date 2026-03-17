@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .error { color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; }
+        .success { color: green; background: #e6ffe6; padding: 10px; border-radius: 5px; }
+        .info { color: blue; background: #e6f3ff; padding: 10px; border-radius: 5px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Frontend Debug Tool</h1>
+    
+    <div id="results"></div>
+    
+    <h2>📋 Manual Steps:</h2>
+    <ol>
+        <li>Open <a href="http://localhost:3000" target="_blank">Frontend</a> in a new tab</li>
+        <li>Press F12 to open Developer Tools</li>
+        <li>Check the Console tab for any red errors</li>
+        <li>Check the Network tab for failed requests (red status codes)</li>
+        <li>Take a screenshot of any errors you see</li>
+    </ol>
+    
+    <h2>🔧 Common Issues:</h2>
+    <div class="info">
+        <strong>If you see blank page:</strong><br>
+        - Check browser console (F12) for JavaScript errors<br>
+        - Look for "Cannot read property" or "module not found" errors<br>
+        - Check Network tab for failed bundle.js loading
+    </div>
+    
+    <div class="info">
+        <strong>If you see "Cannot connect to backend":</strong><br>
+        - Ensure Java application is running on port 5555<br>
+        - Check if you can access <a href="http://localhost:5555/api/users" target="_blank">Backend API</a><br>
+        - Look for CORS errors in browser console
+    </div>
+    
+    <div class="info">
+        <strong>If you see TypeScript errors:</strong><br>
+        - Check if webpack compiled successfully<br>
+        - Look for red text in terminal where npm start is running<br>
+        - Try restarting the frontend server
+    </div>
+
+    <h2>🚀 Quick Tests:</h2>
+    <button onclick="testFrontend()">Test Frontend</button>
+    <button onclick="testBackend()">Test Backend</button>
+    <button onclick="openConsole()">Open Console Guide</button>
+    
+    <script>
+        function addResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            results.appendChild(div);
+        }
+
+        function testFrontend() {
+            addResult('Testing frontend accessibility...', 'info');
+            fetch('http://localhost:3000')
+                .then(response => {
+                    if (response.ok) {
+                        addResult('✅ Frontend is accessible!', 'success');
+                    } else {
+                        addResult(`❌ Frontend returned status: ${response.status}`, 'error');
+                    }
+                })
+                .catch(error => {
+                    addResult(`❌ Frontend connection failed: ${error.message}`, 'error');
+                });
+        }
+
+        function testBackend() {
+            addResult('Testing backend API...', 'info');
+            fetch('http://localhost:5555/api/users')
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        throw new Error(`Status: ${response.status}`);
+                    }
+                })
+                .then(data => {
+                    addResult('✅ Backend API is working!', 'success');
+                    addResult(`Found ${data.data.length} users`, 'info');
+                })
+                .catch(error => {
+                    addResult(`❌ Backend API failed: ${error.message}`, 'error');
+                });
+        }
+
+        function openConsole() {
+            alert('To open browser console:\n\n1. Press F12 or Ctrl+Shift+I (Windows)\n2. Click on "Console" tab\n3. Look for any red error messages\n4. Click on "Network" tab to see failed requests\n5. Take a screenshot of any errors');
+        }
+
+        // Auto-run tests
+        window.onload = function() {
+            addResult('🔍 Frontend Debug Tool Loaded', 'info');
+            testFrontend();
+            testBackend();
+        };
+    </script>
+</body>
+</html>
